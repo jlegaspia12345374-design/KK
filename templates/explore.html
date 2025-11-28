@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='explore.css') }}">
+</head>
+<body>
+
+<nav>
+    <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+    <div class="navbutton">
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('explore') }}">Explore</a>
+        <a href="{{ url_for('order') }}">Order</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('home') }}">Home</a>
+    </div>
+</nav>
+
+<center><h3><b>ACCESSORIES</b></h3></center>
+<div class="section">
+
+    <div id="box1" class="box">
+        <img src="{{ url_for('static', filename='IMG/earrings.png') }}" class="item-img">
+        <h2>EARRINGS<br>P 2000</h2>
+    </div>
+
+    <div id="box2" class="box">
+        <img src="{{ url_for('static', filename='IMG/necklace.png') }}" class="item-img">
+        <h2>NECKLACE<br>P 3000</h2>
+    </div>
+
+    <div id="box3" class="box">
+        <img src="{{ url_for('static', filename='IMG/bracelet.png') }}" class="item-img">
+        <h2>BRACELET<br>P 3000</h2>
+    </div>
+
+    <div id="box4" class="box">
+        <img src="{{ url_for('static', filename='IMG/ring.png') }}" class="item-img">
+        <h2>RING<br>P 1000</h2>
+    </div>
+
+    <div id="box5" class="box">
+        <img src="{{ url_for('static', filename='IMG/anklet.png') }}" class="item-img">
+        <h2>ANKLET<br>P 1000</h2>
+    </div>
+
+    <div id="box6" class="box">
+        <img src="{{ url_for('static', filename='IMG/armlet.png') }}" class="item-img">
+        <h2>ARMLET<br>P 3000</h2>
+    </div>
+
+    <div id="box7" class="box">
+        <img src="{{ url_for('static', filename='IMG/leglet.png') }}" class="item-img">
+        <h2>LEGLET<br>P 2000</h2>
+    </div>
+</div>
+
+
+<center><h3><b>METALS</b></h3></center>
+<div class="section">
+
+    <div id="box8" class="box">
+        <img src="{{ url_for('static', filename='IMG/GOLD.png') }}" class="item-img">
+        <h2>GOLD<br>P 3000</h2>
+    </div>
+
+    <div id="box9" class="box">
+        <img src="{{ url_for('static', filename='IMG/SILVER.png') }}" class="item-img">
+        <h2>SILVER<br>P 2000</h2>
+    </div>
+
+    <div id="box10" class="box">
+        <img src="{{ url_for('static', filename='IMG/PLATINUM.png') }}" class="item-img">
+        <h2>PLATINUM<br>P 3500</h2>
+    </div>
+
+    <div id="box11" class="box">
+        <img src="{{ url_for('static', filename='IMG/Stainless.png') }}" class="item-img">
+        <h2>STAINLESS<br>P 500</h2>
+    </div>
+</div>
+
+
+<center><h3><b>JEWELS</b></h3></center>
+<div class="section">
+
+    <div id="box12" class="box">
+        <img src="{{ url_for('static', filename='IMG/diamond.png') }}" class="item-img">
+        <h2>DIAMONDS<br>P 5000</h2>
+    </div>
+
+    <div id="box13" class="box">
+        <img src="{{ url_for('static', filename='IMG/ruby.png') }}" class="item-img">
+        <h2>RUBIES<br>P 3000</h2>
+    </div>
+
+    <div id="box14" class="box">
+        <img src="{{ url_for('static', filename='IMG/sapphire.png') }}" class="item-img">
+        <h2>SAPPHIRES<br>P 2000</h2>
+    </div>
+
+    <div id="box15" class="box">
+        <img src="{{ url_for('static', filename='IMG/garnet.png') }}" class="item-img">
+        <h2>GARNETS<br>P 3000</h2>
+    </div>
+
+    <div id="box16" class="box">
+        <img src="{{ url_for('static', filename='IMG/amethyst.png') }}" class="item-img">
+        <h2>AMETHYSTS<br>P 4000</h2>
+    </div>
+
+    <div id="box17" class="box">
+        <img src="{{ url_for('static', filename='IMG/emerald.png') }}" class="item-img">
+        <h2>EMERALDS<br>P 4000</h2>
+    </div>
+
+    <div id="box18" class="box">
+        <img src="{{ url_for('static', filename='IMG/topaz.png') }}" class="item-img">
+        <h2>TOPAZ<br>P 2000</h2>
+    </div>
+</div>
+
+
+<center><h3><b>DESIGNS</b></h3></center>
+<div class="section">
+
+    <div id="box19" class="box">
+        <img src="{{ url_for('static', filename='IMG/plain.png') }}" class="item-img">
+        <h2>PLAIN<br>P 0</h2>
+    </div>
+
+    <div id="box20" class="box">
+        <img src="{{ url_for('static', filename='IMG/flowery.png') }}" class="item-img">
+        <h2>FLOWERY<br>P 1000</h2>
+    </div>
+
+    <div id="box21" class="box">
+        <img src="{{ url_for('static', filename='IMG/aquatic.png') }}" class="item-img">
+        <h2>AQUATIC<br>P 1000</h2>
+    </div>
+
+    <div id="box22" class="box">
+        <img src="{{ url_for('static', filename='IMG/feathered.png') }}" class="item-img">
+        <h2>FEATHERED<br>P 1500</h2>
+    </div>
+</div>
+
+</body>
+</html>

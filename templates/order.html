@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: black;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+/* NAVBAR — UNIVERSAL NON-OVERLAPPING VERSION */
+nav {
+    width: 100%;
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    flex-wrap: wrap;            /* enables wrapping */
+    row-gap: 10px;              /* spacing between wrapped rows */
+    column-gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.navtitle {
+    font-size: 22px;
+    font-weight: bold;
+    color: gold;
+    letter-spacing: 1px;
+    white-space: nowrap;       /* title won’t break weirdly */
+}
+
+.navbutton {
+    display: flex;
+    flex-wrap: wrap;           /* allows buttons to move to next line */
+    gap: 10px;                 /* keeps spacing consistent */
+}
+
+.navbutton a {
+    text-decoration: none;
+    white-space: nowrap;       /* prevents text breaking */
+    color: silver;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid silver;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.navbutton a:hover {
+    background-color: gold;
+    color: black;
+}
+
+
+        /* FLEX CONTAINER FOR BOXES */
+        .container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 40px;
+            flex-wrap: wrap;
+        }
+
+        .box {
+            width: 350px;
+            padding: 35px 25px;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            font-size: 35px;
+            font-family: 'Times New Roman', Times, serif;
+            color: gold;
+            margin-top: 0;
+        }
+
+        /* GOLD & BLACK FORM THEMING */
+        form {
+            margin-top: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            color: black;
+            font-size: 18px;
+        }
+
+        textarea {
+            width: 90%;
+            border: 2px solid gold;
+            border-radius: 6px;
+            padding: 10px;
+            font-size: 16px;
+            color: gold;
+            background-color: white;
+            resize: vertical;
+        }
+
+        textarea::placeholder {
+            color: gold;
+            opacity: 0.7;
+        }
+
+        button {
+            background-color: black;
+            color: gold;
+            border: 2px solid gold;
+            padding: 10px 25px;
+            margin: 12px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: gold;
+            color: black;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+    <div class="navbutton">
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}">Register</a>
+        <a href="{{ url_for('explore') }}">Explore</a>
+        <a href="{{ url_for('order') }}">Order</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('home') }}">Home</a>
+    </div>
+</nav>
+
+<!-- FLEXBOX WRAPPER FOR ALL BOXES -->
+<div class="container">
+
+    <div class="box">
+    <h2>Accessories</h2>
+    {% for item in accessories %}
+        <p>{{ item.accessessories }} — PHP{{ item.price }}</p>
+    {% endfor %}
+</div>
+
+    <div class="box">
+    <h2>Designs</h2>
+    {% for item in designs %}
+        <p>{{ item.Design }} — PHP{{ item.Price }}</p>
+    {% endfor %}
+</div>
+
+
+    <div class="box">
+    <h2>Jewels</h2>
+    {% for item in jewels %}
+        <p>{{ item.Jewels }} — PHP{{ item.Price }}</p>
+    {% endfor %}
+</div>
+
+
+    <div class="box">
+    <h2>Metals</h2>
+    {% for item in metals %}
+        <p>{{ item.metals }} — PHP{{ item.price }}</p>
+    {% endfor %}
+</div>
+
+</div>
+
+<!-- REPLACED box1 with box from NewOrder -->
+
+<div class="box" style="max-width: 1200px; margin: 20px auto; padding: 35px 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); border-radius: 8px; text-align: center;">
+
+    <h2>💎 ORDER 💎FORM </h2>
+
+    <p>Example (Multi-Order):</p>
+    <p>1. Ring + Silver + Flowery</p>
+    <p>2. Necklace + Gold</p>
+    <p>Also type in the price of your pay of your custom order</p>
+
+    <form method="POST">
+
+    <label><b>Your Orders:</b></label><br>
+    <textarea name="userorder" rows="5" placeholder="1. Ring + Silver + Diamonds&#10;2. Necklace + Gold"></textarea>
+
+    <br><br>
+
+    <label><b>Total Prices:</b></label><br>
+    <textarea name="userprice" rows="5" placeholder="1. PHP6000&#10;2. PHP6000"></textarea>
+
+    <br><br>
+
+    <button type="submit" name="cash" onclick="return confirmPayment('cash')">CASH PAYMENT</button>
+    <button type="submit" name="online" onclick="return confirmPayment('online')">ONLINE PAYMENT</button>
+
+</form>
+
+  <script>
+    function confirmPayment(type) {
+     if (type === 'cash') {
+         return confirm("Are you sure you want to proceed with CASH payment?");
+     } 
+     else if (type === 'online') {
+        return confirm("Are you sure you want to proceed with ONLINE payment?");
+     }
+         return false;
+        }
+  </script>
+
+</div>
+
+</body>
+</html>

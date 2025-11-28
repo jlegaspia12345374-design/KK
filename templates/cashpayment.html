@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cash Payment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+</head>
+
+<body>
+
+<div class="box">
+    <h2>💵 CASH 💵PAYMENT CONFIRMED </h2>
+
+    <p><b>Your Order:</b></p>
+    <p>{{ order }}</p>
+
+    <p><b>Total Price:</b></p>
+    <p>{{ price }}</p>
+
+    <button>PAY</button>
+
+    <a href="{{ url_for('order') }}">Back to Order</a>
+</div>
+
+</body>
+</html>

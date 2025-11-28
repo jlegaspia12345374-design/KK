@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Edit Jewels</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            font-family: "Times New Roman", serif;
+        }
+
+        /* ---------- NAVBAR UNIFORM & RESPONSIVE ---------- */
+        nav {
+            width: 100%;
+            background-color: black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            flex-wrap: wrap;
+            row-gap: 10px;
+            column-gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .navtitle {
+            font-size: 22px;
+            font-weight: bold;
+            color: gold;
+            letter-spacing: 1px;
+        }
+
+        .navbutton {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .navbutton a {
+            text-decoration: none;
+            color: silver;
+            font-weight: bold;
+            padding: 8px 14px;
+            border: 1px solid silver;
+            border-radius: 6px;
+            transition: 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .navbutton a:hover {
+            background-color: gold;
+            color: black;
+        }
+
+        /* ---------- BOX ---------- */
+        .box {
+            background: rgba(255,255,255,0.92);
+            width: 85%;
+            max-width: 1100px;
+            margin: 90px auto;
+            padding: 30px;
+            border-radius: 12px;
+            border: 3px solid black;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 34px;
+            color: gold;
+            margin-bottom: 22px;
+            text-shadow: 0 0 6px rgba(255,215,0,0.35);
+        }
+
+        /* ---------- BUTTON ---------- */
+        .btn {
+            display: inline-block;
+            font-weight: bold;
+            background-color: gold;
+            color: black;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid black;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: black;
+            color: gold;
+        }
+
+        /* ---------- TABLE ---------- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background-color: white;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: black;
+            color: gold;
+            padding: 12px;
+            font-size: 18px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid black;
+            font-size: 17px;
+        }
+
+        tr:hover {
+            background-color: rgba(255,215,0,0.25);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+        <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+        <div class="navbutton">
+            <a href="{{ url_for('editaccessories') }}">EDIT-accessories</a>
+            <a href="{{ url_for('editusers') }}">EDIT-users</a>
+            <a href="{{ url_for('editmetals') }}">EDIT-metals</a>
+            <a href="{{ url_for('editjewels') }}">EDIT-jewels</a>
+            <a href="{{ url_for('editdesigns') }}">EDIT-designs</a>
+            <a href="{{ url_for('main') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="box">
+        <h2>Edit Jewels</h2>
+
+        <p><a class="btn" href="{{ url_for('editdashboard') }}">Edit Dashboard</a></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Jewel</th>
+                    <th>Price</th>
+                    <th>Edit</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for j in jewels %}
+                <tr>
+                    <td>{{ j.Jewels }}</td>
+                    <td>{{ j.Price }}</td>
+                    <td>
+                        <a class="btn" href="{{ url_for('update_jewel', name=j.Jewels) }}">Edit</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</body>
+</html>

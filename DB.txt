@@ -1,0 +1,104 @@
+
+===============================================================================
+===============================================================================
+===============================================================================
+CREATE DATABASE mymenu
+
+
+CREATE TABLE users (
+    ID INT AUTO_INCREMENT PRIMARY KEY,     
+    firstname VARCHAR(70),
+    middlename VARCHAR(70),
+    lastname VARCHAR(70),
+    gender VARCHAR(20),
+    address VARCHAR(100),
+    birthday VARCHAR(20),
+    username VARCHAR(70),
+    userpass VARCHAR(255),   -- increased for hashed passwords
+    usermail VARCHAR(70),
+    register_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    status VARCHAR(20) DEFAULT 'active'
+);
+
+==================================================================================
+CREATE TABLE metals ( 
+	metals varchar(70),
+	price INT
+	
+);
+
+Insert into metals values ('Gold', '3000');
+Insert into metals values ('Silver', '2000');
+Insert into metals values ('Platinum', '3500');
+Insert into metals values ('Stainless', '500');
+===================================================================================
+CREATE TABLE jewels (
+	Jewels varchar(70),
+	Price INT
+
+);
+
+Insert into jewels values ('Diamonds', '5000');
+Insert into jewels values ('Rubies', '3000');
+Insert into jewels values ('Sapphires', '2000');
+Insert into jewels values ('Garnets', '3000');
+Insert into jewels values ('Amethysts', '4000');
+Insert into jewels values ('Emeralds', '4000');
+Insert into jewels values ('Topaz', '2000');
+Insert into jewels values ('None', '0');
+=================================================================================
+CREATE TABLE designs ( 
+	Design varchar(70),
+	Price INT
+	
+);
+
+Insert into designs values ('Plain', '0');
+Insert into designs values ('Flowery', '1000');
+Insert into designs values ('Aquatic', '1000');
+Insert into designs values ('Feathered', '1500');
+=================================================================================
+CREATE TABLE accessories ( 
+	accessessories varchar(70),
+	price INT
+);
+
+Insert into accessessories values ('Earrings', '2000');
+Insert into accessessories values ('Necklace', '3000');
+Insert into accessessories values ('Bracelet', '3000');
+Insert into accessessories values ('Ring', '1000');
+Insert into accessessories values ('Anklet', '1000');
+Insert into accessessories values ('Armlet', '3000');
+Insert into accessessories values ('Leglet', '2000');
+==================================================================================
+CREATE TABLE admin (
+	adminname varchar(70),
+	adminpass varchar(50)
+
+);
+
+Insert into admin values ('admin1', 'Shinny03');
+Insert into admin values ('admin2', 'Bright02');
+================================================================================
+CREATE TABLE comments (
+    comment_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    message VARCHAR(250),
+    admin_message VARCHAR(250),
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    responded_at DATETIME DEFAULT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(ID)
+);
+===============================================================================
+CREATE TABLE orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    userorder VARCHAR(70),
+    userprice VARCHAR(70),
+    order_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(ID)
+);
+
+ALTER TABLE orders ADD status VARCHAR(20) DEFAULT 'pending';
+===============================================================================
+

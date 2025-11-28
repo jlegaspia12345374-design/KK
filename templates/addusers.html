@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add User</title>
+
+    <style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        font-family: 'Times New Roman', Times, serif;
+    }
+
+    nav {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+    flex-wrap: wrap;              /* ⭐ Allows buttons to drop to next line */
+    row-gap: 10px;                /* ⭐ Prevents vertical overlap */
+    column-gap: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.navbutton {
+    display: flex;
+    flex-wrap: wrap;              /* ⭐ Buttons wrap instead of overlap */
+    gap: 10px;                    /* Adds spacing between buttons */
+}
+
+.navbutton a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid gold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    white-space: nowrap;          /* Prevents buttons from squishing */
+}
+
+.navbutton a:hover {
+    background-color: gold;
+    color: black;
+}
+
+.navtitle {
+    font-size: 22px;
+    font-weight: bold;
+    color: gold;
+}
+
+/* 📱 MOBILE FIX — EVERYTHING STACKS CLEANLY */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        padding: 10px 15px;
+        text-align: center;
+    }
+
+    .navtitle {
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+
+    .navbutton {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .navbutton a {
+        padding: 6px 10px;
+        font-size: 14px;  /* Shrinks buttons slightly for mobile */
+    }
+}
+
+    h2 {
+        text-align: center;
+        font-size: 34px;
+        margin-top: 40px;
+        color: gold;
+        text-shadow: 0 0 6px rgba(255,215,0,0.4);
+    }
+
+    .dash-link {
+        display: block;
+        text-align: center;
+        width: 200px;
+        margin: 25px auto 0 auto;
+        padding: 10px;
+        font-weight: bold;
+        border-radius: 6px;
+        text-decoration: none;
+        border: 2px solid gold;
+        background-color: black;
+        color: gold;
+        transition: 0.3s ease;
+    }
+
+    .dash-link:hover {
+        background-color: gold;
+        color: black;
+    }
+
+    form {
+        width: 420px;
+        background: rgba(255,255,255,0.92);
+        padding: 35px 30px;
+        margin: 40px auto;
+        border-radius: 12px;
+        border: 3px solid black;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.35);
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+        font-size: 18px;
+        color: black;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 2px solid black;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 25px;
+        background-color: gold;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        background-color: black;
+        color: gold;
+    }
+
+    .cancel-link {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        font-weight: bold;
+        text-decoration: none;
+        color: silver;
+        transition: 0.3s ease;
+    }
+
+    .cancel-link:hover {
+        color: gold;
+    }
+
+    /* Push page content downward so it doesn’t overlap the navbar */
+    .page-content {
+        padding-top: 140px;       /* Adjust this value if your navbar becomes taller */
+    }
+
+
+    h2 {
+        text-align: center;
+        font-size: 34px;
+        margin-top: 40px;
+        color: gold;
+        text-shadow: 0 0 6px rgba(255,215,0,0.4);
+    }
+
+    .dash-link {
+        display: block;
+        text-align: center;
+        width: 200px;
+        margin: 25px auto 0 auto;
+        padding: 10px;
+        font-weight: bold;
+        border-radius: 6px;
+        text-decoration: none;
+        border: 2px solid gold;
+        background-color: black;
+        color: gold;
+        transition: 0.3s ease;
+    }
+
+    .dash-link:hover {
+        background-color: gold;
+        color: black;
+    }
+
+    form {
+        width: 420px;
+        background: rgba(255,255,255,0.92);
+        padding: 35px 30px;
+        margin: 40px auto;
+        border-radius: 12px;
+        border: 3px solid black;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.35);
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+        font-size: 18px;
+        color: black;
+    }
+
+    input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 6px;
+        border: 2px solid black;
+        border-radius: 6px;
+        font-size: 16px;
+    }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 25px;
+        background-color: gold;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    button:hover {
+        background-color: black;
+        color: gold;
+    }
+
+    .cancel-link {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        font-weight: bold;
+        text-decoration: none;
+        color: silver;
+        transition: 0.3s ease;
+    }
+
+    .cancel-link:hover {
+        color: gold;
+    }
+</style>
+
+</head>
+
+<body>
+
+    <nav>
+        <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+
+        <div class="navbutton">
+            <a href="{{ url_for('addaccessories') }}">ADD-accessories</a>
+            <a href="{{ url_for('addusers') }}">ADD-users</a>
+            <a href="{{ url_for('addmetals') }}">ADD-metals</a>
+            <a href="{{ url_for('addjewels') }}">ADD-jewels</a>
+            <a href="{{ url_for('adddesigns') }}">ADD-designs</a>
+            <a href="{{ url_for('main') }}">Logout</a>
+        </div>
+    </nav>
+
+<div class="page-content"> 
+    <h2>Add User</h2>
+
+    <form method="POST" action="{{ url_for('addusers') }}">
+
+    <a class="dash-link" href="{{ url_for('dashboard') }}">ADD-Dashboard</a>
+
+    <label>First Name</label>
+    <input name="firstname" required>
+
+    <label>Middle Name</label>
+    <input name="middlename">
+
+    <label>Last Name</label>
+    <input name="lastname" required>
+
+    <label>Gender</label>
+    <select name="gender" required>
+        <option value="">Select Gender</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label>Address</label>
+    <input name="address" required>
+
+    <label>Birthday</label>
+    <input type="date" name="birthday" required>
+
+    <label>Username</label>
+    <input name="username" required>
+
+    <label>Email (usermail)</label>
+    <input name="usermail" type="email" required>
+
+    <label>Password (userpass)</label>
+    <input name="userpass" type="password" required>
+
+    <button type="submit">ADD</button>
+    </form>
+</div>
+
+</body>
+</html>

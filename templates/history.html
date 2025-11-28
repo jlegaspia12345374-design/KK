@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Order History</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            font-family: "Times New Roman", serif;
+        }
+
+        nav {
+            width: 100%;
+            background-color: black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .navtitle {
+            color: gold;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbutton a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: silver;
+            font-weight: bold;
+            padding: 8px 14px;
+            border: 1px solid silver;
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+
+        .navbutton a:hover {
+            background-color: gold;
+            color: black;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.92);
+            width: 85%;
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 28px;
+            border-radius: 12px;
+            border: 3px solid black;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 34px;
+            color: gold;
+            margin-bottom: 18px;
+            text-shadow: 0 0 6px rgba(255,215,0,0.35);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            background-color: white;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: black;
+            color: gold;
+            padding: 12px;
+            font-size: 18px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid black;
+            font-size: 17px;
+        }
+
+        tr:hover {
+            background-color: rgba(255,215,0,0.18);
+        }
+
+        .status-pending {
+            color: gray;
+            font-weight: bold;
+        }
+
+        .status-accepted {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-completed {
+            color: gold;
+            font-weight: bold;
+        }
+
+
+        .status-rejected {
+            color: darkred;
+            font-weight: bold;
+        }
+
+        .status-delivered {
+            color: blue;
+            font-weight: bold;
+        }
+
+
+        .del-btn {
+            background-color: black;
+            color: gold;
+            border: 2px solid gold;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .del-btn:hover {
+            background-color: gold;
+            color: black;
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+    <div class="navbutton">
+        <a href="{{ url_for('commenthistory') }}">Comment History</a>
+        <a href="{{ url_for('truedashboard') }}">Dashboard</a>
+        <a href="{{ url_for('main') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="box">
+    <h2>Order History</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Order</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>{{ order.username }}</td>
+                <td>{{ order.userorder }}</td>
+                <td>{{ order.userprice }}</td>
+
+                <td>
+                    {% if order.status == "pending" %}
+                         <span class="status-pending">Pending</span>
+
+                    {% elif order.status == "accepted" %}
+                         <span class="status-accepted">Accepted</span>
+
+                    {% elif order.status == "rejected" %}
+                       <span class="status-rejected">Rejected</span>
+
+                  {% elif order.status == "completed" %}
+                         <span class="status-completed">Completed</span>
+
+                  {% elif order.status == "delivered" %}
+                       <span class="status-delivered">Delivered</span>
+
+                 {% else %}
+                          <span>{{ order.status }}</span>
+                 {% endif %}
+                </td>
+
+
+                <td>{{ order.order_date }}</td>
+
+                <td>
+                    <form method="POST" onsubmit="return confirm('Delete this order?');">
+                        <input type="hidden" name="delete_id" value="{{ order.order_id }}">
+                        <button type="submit" class="del-btn">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">No orders found.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

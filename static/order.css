@@ -1,0 +1,79 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url("IMG/initial page wallpaper.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* NAVBAR — UNIVERSAL NON-OVERLAPPING VERSION */
+nav {
+    width: 100%;
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    flex-wrap: wrap;            /* enables wrapping */
+    row-gap: 10px;              /* spacing between wrapped rows */
+    column-gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.navtitle {
+    font-size: 22px;
+    font-weight: bold;
+    color: gold;
+    letter-spacing: 1px;
+    white-space: nowrap;       /* title won’t break weirdly */
+}
+
+.navbutton {
+    display: flex;
+    flex-wrap: wrap;           /* allows buttons to move to next line */
+    gap: 10px;                 /* keeps spacing consistent */
+}
+
+.navbutton a {
+    text-decoration: none;
+    white-space: nowrap;       /* prevents text breaking */
+    color: silver;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid silver;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.navbutton a:hover {
+    background-color: gold;
+    color: black;
+}
+
+
+.box {
+    width: 380px;
+    padding: 40px 30px;
+    background: white;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+    margin: auto; 
+}
+
+h2 {
+    font-size: 35px;
+    font-family: 'Times New Roman', Times, serif;
+    color: gold;
+}

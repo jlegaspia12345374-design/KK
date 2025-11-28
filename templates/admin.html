@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navtitle {
+            font-size: 22px;
+            font-weight: bold;
+            color: gold;
+        }
+
+        .navbutton a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: silver;
+            font-weight: bold;
+            padding: 8px 14px;
+            border: 1px solid silver;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .navbutton a:hover {
+            background-color: gold;
+            color: white;
+        }
+
+        .box {
+            width: 380px;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin: auto;
+        }
+
+        .box input {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0 15px;
+            border: 1px solid #aaa;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .box button {
+            width: 100%;
+            padding: 12px;
+            background-color: gold;
+            border: none;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .box button:hover {
+            background-color: #c7a200;
+        }
+
+        .error {
+            color: red;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        h2 {
+            color: gold;
+            font-family: 'Times New Roman', serif;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+        <div class="navbutton">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('explore') }}">Explore</a>
+            <a href="{{ url_for('order') }}">Order</a>
+            <a href="{{ url_for('admin') }}">Admin</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('home') }}">Home</a>
+        </div>
+    </nav>
+
+    <div class="box">
+        <h2>Admin Login</h2>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form action="{{ url_for('admin') }}" method="POST">
+            <label for="adminname">Admin</label>
+            <input type="text" id="adminname" name="adminname" placeholder="Kris" required>
+
+            <label for="adminpass">Password</label>
+            <input type="password" id="adminpass" name="adminpass" placeholder="Batak67" required>
+
+            <button type="submit">Login</button>
+        </form>
+    </div>
+
+</body>
+</html>

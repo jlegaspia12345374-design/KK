@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Comments</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            font-family: 'Times New Roman', Times, serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* FIXED NAVBAR */
+        nav {
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 999;  /* stays on top of everything */
+        }
+
+        .navtitle {
+            font-size: 22px;
+            font-weight: bold;
+            color: gold;
+        }
+
+        .navbutton a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: silver;
+            font-weight: bold;
+            padding: 8px 14px;
+            border: 1px solid silver;
+            border-radius: 5px;
+            transition: 0.3s ease;
+        }
+
+        .navbutton a:hover {
+            background-color: gold;
+            color: white;
+        }
+
+        /* Push content down so navbar doesn't overlap */
+        .container {
+            padding: 120px 40px 40px;  
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .box {
+            width: 600px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 3px solid black;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 28px;
+            color: gold;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid black;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        button {
+            width: 48%;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            border: 3px solid black;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button[type="submit"] {
+            background-color: gold;
+        }
+
+        button[type="submit"]:hover {
+            background-color: black;
+            color: gold;
+            transform: scale(1.04);
+        }
+
+        button[type="reset"] {
+            background-color: white;
+        }
+
+        button[type="reset"]:hover {
+            background-color: black;
+            color: white;
+            transform: scale(1.04);
+        }
+
+        .comment-block {
+            border-top: 2px solid black;
+            padding-top: 15px;
+            margin-top: 15px;
+        }
+
+        .admin-reply {
+            margin-top: 8px;
+            padding: 10px;
+            background: #f3f3f3;
+            border-left: 4px solid gold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+        <div class="navbutton">
+            <a href="{{ url_for('profile') }}">Back</a>
+            <a href="{{ url_for('main') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- COMMENT FORM -->
+        <div class="box">
+            <h2>Make a Comment</h2>
+
+            <form method="POST">
+                <label>Your Comment:</label>
+                <input type="text" name="comment" required>
+
+                <div class="btn-group">
+                    <button type="submit">POST</button>
+                    <button type="reset">Cancel</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- COMMENT HISTORY -->
+        <div class="box">
+            <h2>My Comment History</h2>
+
+            {% if comments %}
+                {% for c in comments %}
+                    <div class="comment-block">
+                        <strong>Your Comment:</strong><br>
+                        {{ c.message }}
+
+                        {% if c.admin_message %}
+                        <div class="admin-reply">
+                            <strong>Staff Reply:</strong><br>
+                            {{ c.admin_message }}
+                        </div>
+                        {% else %}
+                        <div class="admin-reply">
+                            <em>No staff response yet.</em>
+                        </div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p>No comments yet.</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+</body>
+</html>

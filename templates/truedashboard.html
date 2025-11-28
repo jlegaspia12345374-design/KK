@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-color: black;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+nav {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+    flex-wrap: wrap;              /* ⭐ Allows buttons to drop to next line */
+    row-gap: 10px;                /* ⭐ Prevents vertical overlap */
+    column-gap: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.navbutton {
+    display: flex;
+    flex-wrap: wrap;              /* ⭐ Buttons wrap instead of overlap */
+    gap: 10px;                    /* Adds spacing between buttons */
+}
+
+.navbutton a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid gold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    white-space: nowrap;          /* Prevents buttons from squishing */
+}
+
+.navbutton a:hover {
+    background-color: gold;
+    color: black;
+}
+
+.navtitle {
+    font-size: 22px;
+    font-weight: bold;
+    color: gold;
+}
+
+/* 📱 MOBILE FIX — EVERYTHING STACKS CLEANLY */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        padding: 10px 15px;
+        text-align: center;
+    }
+
+    .navtitle {
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+
+    .navbutton {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .navbutton a {
+        padding: 6px 10px;
+        font-size: 14px;  /* Shrinks buttons slightly for mobile */
+    }
+}
+
+/* Page container */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* ⭐ Push content downward so it doesn’t overlap the fixed navbar */
+    margin-top: 140px;   /* Adjust if your nav grows bigger when wrapping */
+
+    padding: 40px 20px;
+}
+
+
+/* Box styling */
+.box {
+    width: 380px;
+    padding: 40px 30px;
+    background: white;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+
+    margin: auto;
+
+    /* NEW: Gold border */
+    border: 3px solid gold;
+}
+
+h2 {
+    font-size: 32px;
+    color: gold;
+    margin-bottom: 10px;
+}
+
+/* Pyramid layout */
+.row {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.row:first-child {
+    margin-top: 20px;
+}
+
+.box a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    text-decoration: none;
+    background-color: gold;
+    color: black;
+    border: 2px solid black;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.box a:hover {
+    background-color: black;
+    color: gold;
+}
+</style>
+</head>
+
+<body>
+<nav>
+    <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+    <div class="navbutton">
+        <a href="{{ url_for('New') }}">New-Admin</a>
+        <a href="{{ url_for('history') }}">History</a>
+        <a href="{{ url_for('admincomment') }}">Comments</a>
+        <a href="{{ url_for('completedorder') }}">Orders</a>
+        <a href="{{ url_for('pending') }}">Pending</a>
+        <a href="{{ url_for('dashboard') }}">ADD</a>
+        <a href="{{ url_for('deletedashboard') }}">DELETE</a>
+        <a href="{{ url_for('editdashboard') }}">EDIT</a>
+        <a href="{{ url_for('displaydashboard') }}">VIEW</a>
+    </div>
+</nav>
+
+<div class="container">
+    <!-- Top Box -->
+    <div class="box" id="box1">
+        <h2>💎 WELCOME 💎 ADMIN</h2>
+        <a href="{{ url_for('main') }}">LOGOUT</a>
+    </div>
+    <br><br>
+
+    <!-- Pyramid row 1 -->
+    <div class="row">
+    <div class="box" id="box3">
+        <h2>Total Users: {{ total_users }}</h2>
+    </div>
+    <div class="box" id="box2">
+        <h2>Total Orders: {{ accepted_orders }}</h2>
+    </div>
+    <div class="box" id="box4">
+        <h2>Total Pendings: {{ pending_orders }}</h2>
+    </div>
+</div>
+
+    <br><br>
+
+    <!-- Pyramid row 2 -->
+    <div class="row">
+        <div class="box" id="box5">
+            <a href="{{ url_for('notification') }}">NOTIFICATIONS</a>
+        </div>
+        <div class="box" id="box7">
+            <a href="{{ url_for('delivery') }}">DELIVER</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

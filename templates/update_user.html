@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Update User</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            font-family: "Times New Roman", serif;
+        }
+
+        nav {
+            width: 100%; background-color: black;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 15px 50px; box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+            position: sticky; top: 0; z-index: 10;
+        }
+
+        .navtitle { font-size: 22px; font-weight: bold; color: gold; }
+
+        .navbutton a {
+            margin-left: 15px; text-decoration: none; color: silver;
+            font-weight: bold; padding: 8px 14px; border: 1px solid silver;
+            border-radius: 6px; transition: 0.3s ease;
+        }
+        .navbutton a:hover { background-color: gold; color: black; }
+
+        .box {
+            background: rgba(255,255,255,0.9);
+            width: 85%; max-width: 700px;
+            margin: 60px auto; padding: 35px;
+            border-radius: 12px; border: 3px solid black;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 { text-align: center; font-size: 36px; color: gold; margin-bottom: 25px; }
+
+        label { font-size: 18px; font-weight: bold; }
+
+        input {
+            width: 100%; padding: 10px; margin-top: 6px; margin-bottom: 18px;
+            border-radius: 6px; border: 2px solid black; font-size: 16px;
+        }
+
+        button {
+            width: 100%; padding: 12px; font-size: 18px;
+            font-weight: bold; background-color: gold; color: black;
+            border: 2px solid black; border-radius: 6px; cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover { background-color: black; color: gold; }
+
+        .btn {
+            font-weight: bold; color: black; background-color: gold;
+            padding: 8px 14px; border-radius: 6px; text-decoration: none;
+            border: 1px solid black; transition: 0.3s ease;
+        }
+        .btn:hover { background-color: black; color: gold; }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+        <div class="navbutton"><a href="{{ url_for('main') }}">Logout</a></div>
+    </nav>
+
+    <div class="box">
+        <h2>Update User</h2>
+
+        <p><a class="btn" href="{{ url_for('editdashboard') }}">Edit Dashboard</a></p>
+        <br><br>
+
+        <form method="POST">
+
+            <label>First Name:</label>
+            <input type="text" name="firstname" value="{{ user.firstname }}" required>
+
+            <label>Middle Name:</label>
+            <input type="text" name="middlename" value="{{ user.middlename }}">
+
+            <label>Last Name:</label>
+            <input type="text" name="lastname" value="{{ user.lastname }}" required>
+
+            <label>Gender:</label>
+            <input type="text" name="gender" value="{{ user.gender }}" required>
+
+            <label>Address:</label>
+            <input type="text" name="address" value="{{ user.address }}" required>
+
+            <label>Birthday:</label>
+            <input type="text" name="birthday" value="{{ user.birthday }}" required>
+
+            <label>Username:</label>
+            <input type="text" name="username" value="{{ user.username }}" required>
+
+            <label>Email:</label>
+            <input type="email" name="usermail" value="{{ user.usermail }}" required>
+
+            <label>Password:</label>
+            <input type="text" name="userpass" value="{{ user.userpass }}" required>
+
+            <button type="submit">Update</button>
+        </form>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Payment</title>
+
+    <style>
+        body {
+            background-image: url("IMG/initial page wallpaper.png");
+             background-size: cover;
+             background-position: center;
+             background-repeat: no-repeat;
+              margin: 0;
+             height: 100vh;
+             display: flex;
+             flex-direction: column;
+             font-family: Arial, sans-serif;
+        }
+
+        .box {
+            width: 400px;
+            background: white;
+            padding: 25px;
+            margin: 40px auto;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        /* QR IMAGE BOX */
+        #qrbox {
+            width: 250px;
+            height: 250px;
+            background-image: url("{{ url_for('static', filename='IMG/QR.png') }}");
+            background-size: cover;
+            background-position: center;
+            border: 2px solid gold;
+            border-radius: 8px;
+            margin: 20px auto;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: black;
+            background: gold;
+            padding: 10px 20px;
+            border-radius: 6px;
+        }
+
+        a:hover {
+            background: black;
+            color: gold;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="box">
+    <h2>📱 GCASH PAYMENT PAGE 📱</h2>
+
+    <p><b>Your Order:</b></p>
+    <p>{{ order }}</p>
+
+    <p><b>Total Price:</b></p>
+    <p>{{ price }}</p>
+
+    <div id="qrbox"></div>
+
+    <p>Scan your GCASH QR or send payment to <b>09611521812</b></p>
+
+
+    <a href="{{ url_for('order') }}">Back to Order</a>
+</div>
+
+</body>
+</html>

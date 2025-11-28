@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Pending Orders</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            font-family: "Times New Roman", serif;
+        }
+
+        nav {
+            width: 100%;
+            background-color: black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .navtitle {
+            color: gold;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbutton a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: silver;
+            font-weight: bold;
+            padding: 8px 14px;
+            border: 1px solid silver;
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+
+        .navbutton a:hover {
+            background-color: gold;
+            color: black;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.95);
+            width: 85%;
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 28px;
+            border-radius: 12px;
+            border: 3px solid black;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            color: gold;
+            font-size: 34px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 6px rgba(255,215,0,0.4);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: black;
+            color: gold;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid black;
+            text-align: center;
+        }
+
+        tr:hover {
+            background-color: rgba(255,215,0,0.15);
+        }
+
+        .accept-btn {
+            background-color: black;
+            color: gold;
+            border: 2px solid gold;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .accept-btn:hover {
+            background-color: gold;
+            color: black;
+            transform: scale(1.05);
+        }
+
+        .reject-btn {
+            background-color: darkred;
+            color: white;
+            border: 2px solid black;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .reject-btn:hover {
+            background-color: red;
+            color: black;
+            transform: scale(1.05);
+        }
+
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+    <div class="navbutton">
+        <a href="{{ url_for('truedashboard') }}">Dashboard</a>
+        <a href="{{ url_for('main') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="box">
+    <h2>Pending Orders</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>User</th>
+                <th>Order</th>
+                <th>Price</th>
+                <th>Date</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for order in pending_orders %}
+            <tr>
+                <td>{{ order.username }}</td>
+                <td>{{ order.userorder }}</td>
+                <td>{{ order.userprice }}</td>
+                <td>{{ order.order_date }}</td>
+
+                <td>
+                    <!-- Accept Button -->
+                    <form method="POST" style="display:inline-block;">
+                        <input type="hidden" name="order_id" value="{{ order.order_id }}">
+                        <input type="hidden" name="action" value="accept">
+                        <button class="accept-btn" type="submit">ACCEPT</button>
+                    </form>
+
+                    <!-- Reject Button -->
+                    <form method="POST" style="display:inline-block; margin-left: 6px;">
+                        <input type="hidden" name="order_id" value="{{ order.order_id }}">
+                        <input type="hidden" name="action" value="reject">
+                        <button class="reject-btn" type="submit">REJECT</button>
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="5">No pending orders.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+</body>
+</html>

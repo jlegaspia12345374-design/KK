@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Comment Box</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Times New Roman', serif;
+        }
+
+        /* NAVIGATION BAR */
+        nav {
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .navtitle {
+            font-size: 24px;
+            font-weight: bold;
+            color: gold;
+            letter-spacing: 1px;
+        }
+
+        .navbutton a {
+            margin-left: 15px;
+            text-decoration: none;
+            color: silver;
+            font-weight: bold;
+            padding: 8px 14px;
+            border: 1px solid silver;
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+
+        .navbutton a:hover {
+            background-color: gold;
+            color: black;
+        }
+
+        /* MAIN COMMENT CONTENT BOX */
+        .box {
+            width: 420px;
+            padding: 40px 30px;
+            background: white;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+            margin: auto;
+            border: 2px solid gold;
+            backdrop-filter: blur(3px);
+        }
+
+        h2 {
+            font-size: 30px;
+            color: gold;
+            margin-bottom: 15px;
+            text-shadow: 0 0 6px rgba(255,215,0,0.4);
+        }
+
+        p {
+            font-size: 18px;
+            color: black;
+            margin-bottom: 10px;
+        }
+
+        /* RESPOND BUTTON (Styled) */
+        .respond-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 18px;
+            font-weight: bold;
+            background-color: gold;
+            color: black;
+            border: 2px solid black;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .respond-btn:hover {
+            background-color: black;
+            color: gold;
+            transform: scale(1.07);
+            box-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+    <div class="navbutton">
+        <a href="{{ url_for('truedashboard') }}">Back</a>
+        <a href="{{ url_for('main') }}">Logout</a>
+    </div>
+</nav>
+
+<div class="box">
+    <h2>Latest Comment</h2>
+
+    {% if comment %}
+        <p><b>User Comment:</b> {{ comment.message }}</p>
+
+        <h2>Reply</h2>
+
+        {% if comment.admin_message %}
+            <p>{{ comment.admin_message }}</p>
+        {% else %}
+            <p><i>No reply yet.</i></p>
+        {% endif %}
+
+        <!-- Styled Respond Button -->
+        <a class="respond-btn" href="{{ url_for('respondcomment', user_id=user_id) }}">
+            Respond
+        </a>
+
+    {% else %}
+        <p><i>This user has not submitted any comments yet.</i></p>
+    {% endif %}
+</div>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Delete Users</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            font-family: "Times New Roman", serif;
+        }
+
+        /* ---------- NAVBAR FIXED & NON-OVERLAPPING ---------- */
+        nav {
+            width: 100%;
+            background-color: black;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            flex-wrap: wrap;
+            row-gap: 10px;
+            column-gap: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .navtitle { 
+            font-size: 22px; 
+            font-weight: bold; 
+            color: gold; 
+            letter-spacing: 1px; 
+        }
+
+        .navbutton {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .navbutton a {
+            text-decoration: none;
+            white-space: nowrap;
+            color: silver;
+            font-weight: bold;
+            padding: 8px 14px;
+            border: 1px solid silver;
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+
+        .navbutton a:hover { 
+            background-color: gold; 
+            color: black; 
+        }
+
+        /* ---------- BOX ---------- */
+        .box {
+            background: rgba(255,255,255,0.92);
+            width: 85%;
+            max-width: 1100px;
+            margin: 90px auto;
+            padding: 28px;
+            border-radius: 12px;
+            border: 3px solid black;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 { 
+            text-align: center; 
+            font-size: 34px; 
+            color: gold; 
+            margin-bottom: 18px; 
+            text-shadow: 0 0 6px rgba(255,215,0,0.35); 
+        }
+
+        /* ---------- ADD BUTTON ---------- */
+        .add {
+            display: inline-block;
+            margin-bottom: 14px;
+            font-weight: bold;
+            background-color: gold;
+            color: black !important;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid black !important;
+        }
+
+        .add:hover {
+            background-color: black;
+            color: gold !important;
+        }
+
+        /* ---------- TABLE ---------- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 6px;
+            background-color: white;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: black;
+            color: gold;
+            padding: 12px;
+            font-size: 18px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid black;
+            font-size: 17px;
+        }
+
+        tr:hover { 
+            background-color: rgba(255,215,0,0.18); 
+        }
+
+        /* ---------- DELETE BUTTON ---------- */
+        .del-btn {
+            background-color: black;
+            color: gold;
+            border: 2px solid gold;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .del-btn:hover {
+            background-color: gold;
+            color: black;
+            transform: scale(1.03);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+
+        <div class="navbutton">
+            <a href="{{ url_for('deleteaccessories') }}">DELETE-accessories</a>
+            <a href="{{ url_for('deleteusers') }}">DELETE-users</a>
+            <a href="{{ url_for('deletemetals') }}">DELETE-metals</a>
+            <a href="{{ url_for('deletejewels') }}">DELETE-jewels</a>
+            <a href="{{ url_for('deletedesigns') }}">DELETE-designs</a>
+            <a href="{{ url_for('main') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="box">
+        <h2>Delete Users</h2>
+
+        <p><a class="add" href="{{ url_for('deletedashboard') }}">Delete Dashboard</a></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Email</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user.ID }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.userpass }}</td>
+                    <td>{{ user.usermail }}</td>
+                    <td>
+                        <form method="POST" onsubmit="return confirm('Delete {{ user.username }}?');">
+                            <input type="hidden" name="user_id" value="{{ user.ID }}">
+                            <button class="del-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5">No users found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

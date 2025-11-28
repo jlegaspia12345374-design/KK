@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Delete Accessories</title>
+
+    <style>
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body {
+    background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+    font-family: "Times New Roman", serif;
+}
+
+/* ⭐ FIXED NAV — stops overlapping + wraps cleanly */
+nav {
+    width: 100%;
+    background-color: rgba(0,0,0,0.85);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 30px;
+    flex-wrap: wrap;
+    gap: 12px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.navtitle { 
+    font-size: 22px; 
+    font-weight: bold; 
+    color: gold; 
+}
+
+.navbutton {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.navbutton a {
+    text-decoration: none;
+    color: silver;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid silver;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.navbutton a:hover { 
+    background-color: gold; 
+    color: black; 
+}
+
+/* ⭐ Add spacing so content does NOT touch navbar */
+.box {
+    background: rgba(255,255,255,0.92);
+    width: 85%;
+    max-width: 1100px;
+    margin: 100px auto 60px auto;   /* <-- INCREASED TOP MARGIN */
+    padding: 28px;
+    border-radius: 12px;
+    border: 3px solid black;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+h2 {
+    text-align: center;
+    font-size: 34px;
+    color: gold;
+    margin-bottom: 18px;
+    text-shadow: 0 0 6px rgba(255,215,0,0.35);
+}
+
+/* ⭐ RESTORED .add styling */
+.box a.add {
+    display: inline-block;
+    font-weight: bold;
+    color: black;
+    background-color: gold;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1px solid black;
+    margin-bottom: 14px;   /* <— This was missing before */
+}
+
+.box a.add:hover {
+    background-color: black;
+    color: gold;
+}
+
+/* Table styling unchanged */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 6px;
+    background-color: white;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+th {
+    background-color: black;
+    color: gold;
+    padding: 12px;
+    font-size: 18px;
+}
+
+td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid black;
+    font-size: 17px;
+}
+
+tr:hover { background-color: rgba(255,215,0,0.18); }
+
+.del-btn {
+    background-color: black;
+    color: gold;
+    border: 2px solid gold;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.del-btn:hover {
+    background-color: gold;
+    color: black;
+    transform: scale(1.03);
+}
+</style>
+
+</head>
+
+<body>
+
+    <nav>
+        <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+
+        <div class="navbutton">
+            <a href="{{ url_for('deleteaccessories') }}">DELETE-accessories</a>
+            <a href="{{ url_for('deleteusers') }}">DELETE-users</a>
+            <a href="{{ url_for('deletemetals') }}">DELETE-metals</a>
+            <a href="{{ url_for('deletejewels') }}">DELETE-jewels</a>
+            <a href="{{ url_for('deletedesigns') }}">DELETE-designs</a>
+            <a href="{{ url_for('main') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="box">
+        <h2>Delete Accessories</h2>
+
+        <p><a class="add" href="{{ url_for('deletedashboard') }}">Delete Dashboard</a></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Accessory</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for accessory in accessories %}
+                <tr>
+                    <td>{{ accessory.accessessories }}</td>
+                    <td>{{ accessory.price }}</td>
+                    <td>
+                        <form method="POST" onsubmit="return confirm('Delete {{ accessory.accessessories }}?');">
+                            <input type="hidden" name="accessory_name" value="{{ accessory.accessessories }}">
+                            <button type="submit" class="del-btn">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="3">No accessories found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>

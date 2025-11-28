@@ -1,0 +1,108 @@
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-image: url("IMG/initial page wallpaper.png");
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            height: 100vh;
+        }
+
+        nav {
+            width: 100%;
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 50px;
+        }
+
+        .navtitle {
+            font-size: 22px;
+            font-weight: bold;
+            color: gold;
+        }
+
+        .navbutton a {
+            text-decoration: none;
+            color: silver;
+            font-weight: bold;
+            padding: 6px 12px;
+            border: 1px solid silver;
+            border-radius: 3px;
+            margin-left: 10px;
+        }
+
+        .profilecontainer {
+            width: 500px;
+            margin: 80px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        h2 {
+            text-align: center;
+            color: gold;
+            margin-bottom: 20px;
+        }
+
+        .profileinfo {
+            line-height: 1.8;
+            color: black;
+            font-size: 17px;
+        }
+
+        .profileinfo label {
+            font-weight: bold;
+        }
+
+        .editbutton {
+            width: 100%;
+            margin-top: 25px;
+            padding: 10px;
+            background-color: gold;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .viewbutton {
+            width: 100%;
+            margin-top: 25px;
+            padding: 10px;
+            background-color: green;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .logoutbutton {
+            width: 100%;
+            margin-top: 25px;
+            padding: 10px;
+            background-color: black;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .commentbutton {
+            width: 100%;
+            margin-top: 25px;
+            padding: 10px;
+            background-color: blue;
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }

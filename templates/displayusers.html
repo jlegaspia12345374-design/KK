@@ -1,0 +1,212 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Display Users</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-image: url("{{ url_for('static', filename='IMG/initial page wallpaper.png') }}");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+            font-family: "Times New Roman", serif;
+        }
+
+        /* NAVBAR */
+/* NAVBAR — UNIVERSAL NON-OVERLAPPING VERSION */
+nav {
+    width: 100%;
+    background-color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    flex-wrap: wrap;            /* enables wrapping */
+    row-gap: 10px;              /* spacing between wrapped rows */
+    column-gap: 10px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+.navtitle {
+    font-size: 22px;
+    font-weight: bold;
+    color: gold;
+    letter-spacing: 1px;
+    white-space: nowrap;       /* title won’t break weirdly */
+}
+
+.navbutton {
+    display: flex;
+    flex-wrap: wrap;           /* allows buttons to move to next line */
+    gap: 10px;                 /* keeps spacing consistent */
+}
+
+.navbutton a {
+    text-decoration: none;
+    white-space: nowrap;       /* prevents text breaking */
+    color: silver;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid silver;
+    border-radius: 6px;
+    transition: 0.3s ease;
+}
+
+.navbutton a:hover {
+    background-color: gold;
+    color: black;
+}
+
+
+        /* CONTENT BOX */
+        .box {
+            background: rgba(255,255,255,0.9);
+            width: 85%;
+            max-width: 1100px;
+            margin: 60px auto;
+            padding: 45px;
+            border-radius: 12px;
+            border: 3px solid black;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 36px;
+            color: gold;
+            margin-bottom: 25px;
+            text-shadow: 0 0 6px rgba(255,215,0,0.4);
+        }
+
+        /* ADD USER LINK */
+        .box a {
+            font-weight: bold;
+            color: black;
+            background-color: gold;
+            padding: 8px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid black;
+            transition: 0.3s ease;
+        }
+
+        .box a:hover {
+            background-color: black;
+            color: gold;
+        }
+
+            .table-wrapper {
+                width: 100%;
+                overflow-x: auto;
+                padding: 0 20px; /* optional spacing */
+            }
+
+
+
+            table {
+                 width: max-content;      /* Makes width fit content instead of stretching */
+                margin: 0 auto;          /* Centers table */
+                border-collapse: collapse;
+                background-color: white;
+                border-radius: 6px;
+                 overflow: hidden;
+            }
+
+
+        th {
+            background-color: black;
+            color: gold;
+            padding: 12px;
+            font-size: 18px;
+        }
+
+        td {
+            padding: 12px;
+            text-align: center;
+            border-bottom: 1px solid black;
+            font-size: 17px;
+        }
+
+        tr:hover {
+            background-color: rgba(255,215,0,0.25);
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <nav>
+        <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+
+        <div class="navbutton">
+            <a href="{{ url_for('displayaccessories') }}">DISPLAY-accessories</a>
+            <a href="{{ url_for('displayusers') }}">DISPLAY-users</a>
+            <a href="{{ url_for('displaymetals') }}">DISPLAY-metals</a>
+            <a href="{{ url_for('displayjewels') }}">DISPLAY-jewels</a>
+            <a href="{{ url_for('displaydesigns') }}">DISPLAY-designs</a>
+            <a href="{{ url_for('main') }}">Logout</a>
+        </div>
+    </nav>
+
+    <div class="box">
+        <h2>Users</h2>
+
+        <p><a href="{{ url_for('displaydashboard') }}">Display Dashboard</a></p>
+        <br><br>
+
+    <div class="table-wrapper">
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Middle Name</th>
+        <th>Last Name</th>
+        <th>Gender</th>
+        <th>Address</th>
+        <th>Birthday</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Password</th>
+        <th>Registered On</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    {% for u in users %}
+    <tr>
+        <td>{{ u.ID }}</td>
+        <td>{{ u.firstname }}</td>
+        <td>{{ u.middlename }}</td>
+        <td>{{ u.lastname }}</td>
+        <td>{{ u.gender }}</td>
+        <td>{{ u.address }}</td>
+        <td>{{ u.birthday }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.usermail }}</td>
+        <td>{{ u.userpass }}</td>
+        <td>{{ u.register_date.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+    </tr>
+    {% else %}
+    <tr>
+        <td colspan="11">No users found.</td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+
+</body>
+</html>

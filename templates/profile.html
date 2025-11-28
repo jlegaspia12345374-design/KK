@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+    <div class="navbutton">
+        <a href="{{ url_for('explore') }}">Explore</a>
+        <a href="{{ url_for('order') }}">Order</a>
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('profile') }}">Profile</a>
+        <a href="{{ url_for('home') }}">Home</a>
+    </div>
+</nav>
+
+<div class="profilecontainer">
+
+    <h2>My Profile</h2>
+
+    <div class="profileinfo">
+        <p><label>First Name:</label> {{ user.firstname }}</p>
+        <p><label>Middle Name:</label> {{ user.middlename }}</p>
+        <p><label>Last Name:</label> {{ user.lastname }}</p>
+        <p><label>Gender:</label> {{ user.gender }}</p>
+        <p><label>Address:</label> {{ user.address }}</p>
+        <p><label>Birthday:</label> {{ user.birthday }}</p>
+
+        <hr>
+
+        <p><label>Username:</label> {{ user.username }}</p>
+        <p><label>Email:</label> {{ user.usermail }}</p>
+        <p><label>Password:</label> {{ user.userpass }}</p>
+        <p><label>Registered on:</label> {{ user.register_date.strftime('%Y-%m-%d') }}</p>
+    </div>
+
+    <a href="{{ url_for('editprofile') }}">
+        <button class="editbutton">Edit Profile</button>
+    </a>
+
+    <a href="{{ url_for('myorder') }}">
+        <button class="viewbutton">My Orders</button>
+    </a>
+
+    <a href="{{ url_for('mycomment') }}">
+        <button class="commentbutton">Comment</button>
+    </a>
+
+    <a href="{{ url_for('logout') }}">
+        <button class="logoutbutton">LOG-OUT</button>
+    </a>
+
+</div>
+
+</body>
+</html>

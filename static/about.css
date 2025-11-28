@@ -1,0 +1,114 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-image: url("IMG/initial page wallpaper.png");
+    background-size: cover;
+    background-position: center;
+    margin: 0;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+}
+
+nav {
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+    flex-wrap: wrap;              /* ⭐ Allows buttons to drop to next line */
+    row-gap: 10px;                /* ⭐ Prevents vertical overlap */
+    column-gap: 10px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.navbutton {
+    display: flex;
+    flex-wrap: wrap;              /* ⭐ Buttons wrap instead of overlap */
+    gap: 10px;                    /* Adds spacing between buttons */
+}
+
+.navbutton a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 8px 14px;
+    border: 1px solid gold;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    white-space: nowrap;          /* Prevents buttons from squishing */
+}
+
+.navbutton a:hover {
+    background-color: gold;
+    color: black;
+}
+
+.navtitle {
+    font-size: 22px;
+    font-weight: bold;
+    color: gold;
+}
+
+/* 📱 MOBILE FIX — EVERYTHING STACKS CLEANLY */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        padding: 10px 15px;
+        text-align: center;
+    }
+
+    .navtitle {
+        margin-bottom: 10px;
+        font-size: 20px;
+    }
+
+    .navbutton {
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .navbutton a {
+        padding: 6px 10px;
+        font-size: 14px;  /* Shrinks buttons slightly for mobile */
+    }
+}
+
+.aboutcontainer {
+    max-width: 900px;
+    margin: 80px auto;
+    background: white;
+    padding: 30px 40px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.aboutcontainer:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    text-align: center;
+    color: gold;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: red;
+    margin-top: 25px;
+}
+
+p {
+    text-align: justify;
+    color: #333;
+    line-height: 1.6;
+    font-size: 16px;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+</head>
+<body>
+
+    <nav>
+        <div class="navtitle">⚜️LUXURIOUS EARTH⚜️</div>
+        <div class="navbutton">
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+            <a href="{{ url_for('explore') }}">Explore</a>
+            <a href="{{ url_for('order') }}">Order</a>
+
+            <!-- ❌ REMOVE this if admin logs in through normal login 
+            <a href="{{ url_for('admin') }}">Admin</a>
+            -->
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('home') }}">Home</a>
+        </div>
+    </nav>
+    
+    <div class="box">
+        <h2>Login</h2>
+
+        {% if error %}
+            <p style="color: red; font-weight: bold;">{{ error }}</p>
+        {% endif %}
+
+        <form action="{{ url_for('login') }}" method="POST">
+    <label for="username">Username</label>
+    <input type="text" name="username" placeholder="Tom Cruise" required>
+
+    <label for="password">Password</label>
+    <input type="password" name="password" placeholder="Lord123" required> <!-- FIXED -->
+
+    <button type="submit">Login</button>
+</form>
+
+
+        <p>If you don't have an account then click here  
+           <a href="{{ url_for('register') }}">Register here</a></p>
+    </div>
+
+</body>
+</html>
